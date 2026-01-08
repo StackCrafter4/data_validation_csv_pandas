@@ -209,6 +209,122 @@ Health check endpoint.
 
 ## Testing
 
+### Running Tests
+
+**Backend Tests:**
+```bash
+cd backend
+pip install -r requirements.txt
+
+# Run all tests
+pytest
+
+# Run with verbose output
+pytest -v
+
+# Run specific test files
+pytest test_main.py              # Unit tests
+pytest test_functional.py        # Functional tests
+pytest test_integration.py       # Integration tests
+pytest test_e2e.py                # End-to-end tests
+pytest test_docker_integration.py -m docker  # Docker integration tests (requires services running)
+
+# Run all tests except Docker tests
+pytest -m "not docker"
+
+# Run with coverage
+pytest --cov=main --cov-report=html
+
+# Run Docker integration tests (requires docker-compose up)
+docker-compose up -d
+pytest test_docker_integration.py -m docker
+```
+
+**Frontend Tests:**
+```bash
+cd frontend
+npm install
+npm test
+```
+
+Or run tests in watch mode:
+```bash
+npm test -- --watch
+```
+
+### Test Coverage
+
+**Backend Unit Tests (`backend/test_main.py` and `backend/test_validate_age.py`):**
+- Health check endpoint
+- Volume validation (global check)
+- Email completeness validation
+- Age format validation (invalid formats)
+- Age range validation (out of range values)
+- Missing/null value handling
+- Multiple errors per row
+- Missing required columns
+- Invalid CSV handling
+- Boundary value testing (18, 100)
+- Row indexing verification
+
+**Backend Functional Tests (`backend/test_functional.py`):**
+- Real CSV file validation (clean and dirty test files)
+- Complete validation workflow with all check types
+- Error message clarity and actionability
+- Row indexing accuracy
+- ID preservation in error reports
+- Large file handling (100+ rows)
+- Edge cases (boundary values)
+- Response structure validation
+- Concurrent request handling
+
+**Backend Integration Tests (`backend/test_integration.py`):**
+- End-to-end validation flow
+- Error recovery and graceful degradation
+- Data consistency across multiple runs
+- Multiple file format handling
+- Performance with large datasets (1000+ rows)
+- CORS header verification
+- Error message quality
+- Complete error type coverage
+
+**End-to-End Tests (`backend/test_e2e.py`):**
+- API contract validation (matches frontend TypeScript interfaces)
+- Frontend-backend integration simulation
+- Error table data structure validation
+- Success response format verification
+- Global error handling (volume check)
+- Multiple errors per row display
+- CORS headers for frontend
+- Error message readability
+- Response consistency across scenarios
+- Real-world data scenarios
+- File upload simulation
+- Error sorting and ordering
+
+**Docker Integration Tests (`backend/test_docker_integration.py`):**
+- Backend health check through Docker
+- Validation endpoint through Docker
+- Frontend accessibility
+- Nginx proxy routing
+- CORS headers in Docker environment
+- Real file validation through Docker
+- Service-to-service communication
+- Concurrent request handling
+- Service startup time verification
+
+**Frontend Tests (`frontend/src/App.test.tsx`):**
+- Component rendering
+- File upload functionality
+- Submit button state management
+- Loading states
+- Success message display
+- Error table rendering
+- Network error handling
+- API error handling
+- FormData submission
+- Result clearing on new file selection
+
 ### Test Data Files
 
 1. **test_data_clean.csv**: 15 valid rows - should pass all checks
@@ -230,6 +346,7 @@ Health check endpoint.
 - **Frontend**: React 18, TypeScript, CSS3
 - **Infrastructure**: Docker, Docker Compose, Nginx
 - **Build Tools**: Uvicorn, Create React App
+- **Testing**: Pytest (backend), Jest + React Testing Library (frontend)
 
 ## License
 
